@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn apply_filters(AuditReport, FilterConfig) -> (AuditReport, FilterStats)
+
 pub fn diff_baseline(AuditReport, AuditReport) -> BaselineDiff
 
 pub fn effective_severity(Finding, PolicyConfig) -> Severity
@@ -15,6 +17,8 @@ pub fn evaluate_diff_policy(AuditReport, AuditReport, PolicyConfig) -> (Baseline
 pub fn evaluate_policy(AuditReport, PolicyConfig) -> GateDecision
 
 pub fn fnv1a_hex(String) -> String
+
+pub fn matches_glob(String, String) -> Bool
 
 pub fn parse_and_validate(StringView) -> AuditReport
 
@@ -42,6 +46,27 @@ pub(all) struct BaselineDiff {
   new_findings : Array[Finding]
   resolved_findings : Array[Finding]
   unchanged_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FilterConfig {
+  exclude_suppressed : Bool
+  exclude_paths : Array[String]
+  include_paths : Array[String]
+  allow_rules : Array[String]
+  ignore_rules : Array[String]
+  min_severity : Severity?
+}
+pub fn FilterConfig::default_active() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FilterStats {
+  input_count : Int32
+  kept_count : Int32
+  dropped_suppressed : Int32
+  dropped_path : Int32
+  dropped_rule : Int32
+  dropped_severity : Int32
 }
 
 #derive(Eq, @debug.Debug)
