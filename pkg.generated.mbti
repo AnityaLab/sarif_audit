@@ -3,6 +3,7 @@ package "anthem9/sarif_audit"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -26,7 +27,11 @@ pub fn merge_sarif_inputs(Array[String], options? : MergeOptions) -> (AuditRepor
 
 pub fn parse_and_validate(StringView) -> AuditReport
 
+pub fn render_markdown(AuditReport, GateDecision, diff? : BaselineDiff, max_findings? : Int32) -> String
+
 pub fn stable_fingerprint(Finding) -> String
+
+pub fn summary_json(AuditReport, GateDecision, diff? : BaselineDiff) -> @json.Json
 
 // Errors
 
