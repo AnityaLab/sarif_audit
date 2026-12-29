@@ -1,5 +1,5 @@
 import {
-  "anthem9/sarif_audit" @sarif,
+  "anityalab/sarif_audit" @sarif,
 }
 
 pkgtype(kind: "executable")

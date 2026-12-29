@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "anthem9/sarif_audit"
+package "anityalab/sarif_audit"
 
 import {
   "moonbitlang/core/debug",

@@ -1,10 +1,10 @@
-name = "anthem9/sarif_audit"
+name = "anityalab/sarif_audit"
 
 version = "0.1.0"
 
 readme = "README.mbt.md"
 
-repository = "https://github.com/Anthem9/sarif_audit"
+repository = "https://github.com/AnityaLab/sarif_audit"
 
 license = "Apache-2.0"
 

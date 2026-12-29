@@ -1,4 +1,4 @@
-# `anthem9/sarif_audit`
+# `anityalab/sarif_audit`
 
 Deterministic, zero-external-dependency **SARIF 2.1.0** static-analysis validator, CI policy gate, baseline differ, multi-scanner merger, quality metrics analyzer, and Markdown / GitHub Actions / CodeClimate report generator in pure MoonBit.
 
