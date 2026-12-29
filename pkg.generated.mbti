@@ -6,6 +6,7 @@ import {
 }
 
 // Values
+pub fn parse_and_validate(StringView) -> AuditReport
 
 // Errors
 
