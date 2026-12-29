@@ -9,6 +9,8 @@ import {
 // Values
 pub fn apply_filters(AuditReport, FilterConfig) -> (AuditReport, FilterStats)
 
+pub fn codeclimate_severity(Severity, is_blocker? : Bool) -> String
+
 pub fn diff_baseline(AuditReport, AuditReport) -> BaselineDiff
 
 pub fn effective_severity(Finding, PolicyConfig) -> Severity
@@ -33,6 +35,8 @@ pub fn merge_sarif_inputs(Array[String], options? : MergeOptions) -> (AuditRepor
 
 pub fn parse_and_validate(StringView) -> AuditReport
 
+pub fn render_codeclimate_json(AuditReport, include_suppressed? : Bool, blocker_rules? : Array[String]) -> String
+
 pub fn render_github_annotations(AuditReport, include_suppressed? : Bool, max_annotations? : Int32) -> Array[String]
 
 pub fn render_github_annotations_from_findings(Array[Finding], include_suppressed? : Bool, max_annotations? : Int32) -> Array[String]
@@ -42,6 +46,8 @@ pub fn render_markdown(AuditReport, GateDecision, diff? : BaselineDiff, max_find
 pub fn stable_fingerprint(Finding) -> String
 
 pub fn summary_json(AuditReport, GateDecision, diff? : BaselineDiff) -> @json.Json
+
+pub fn to_codeclimate_json(AuditReport, include_suppressed? : Bool, blocker_rules? : Array[String]) -> @json.Json
 
 // Errors
 
