@@ -6,11 +6,19 @@ import {
 }
 
 // Values
+pub fn diff_baseline(AuditReport, AuditReport) -> BaselineDiff
+
 pub fn effective_severity(Finding, PolicyConfig) -> Severity
+
+pub fn evaluate_diff_policy(AuditReport, AuditReport, PolicyConfig) -> (BaselineDiff, GateDecision)
 
 pub fn evaluate_policy(AuditReport, PolicyConfig) -> GateDecision
 
+pub fn fnv1a_hex(String) -> String
+
 pub fn parse_and_validate(StringView) -> AuditReport
+
+pub fn stable_fingerprint(Finding) -> String
 
 // Errors
 
@@ -28,6 +36,13 @@ pub fn AuditReport::total_errors(Self) -> Int32
 pub fn AuditReport::total_notes(Self) -> Int32
 pub fn AuditReport::total_suppressed(Self) -> Int32
 pub fn AuditReport::total_warnings(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BaselineDiff {
+  new_findings : Array[Finding]
+  resolved_findings : Array[Finding]
+  unchanged_count : Int32
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Finding {
