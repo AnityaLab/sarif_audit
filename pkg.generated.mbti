@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn analyze_metrics(AuditReport) -> QualityMetrics
+
 pub fn apply_filters(AuditReport, FilterConfig) -> (AuditReport, FilterStats)
 
 pub fn codeclimate_severity(Severity, is_blocker? : Bool) -> String
@@ -32,6 +34,8 @@ pub fn matches_glob(String, String) -> Bool
 pub fn merge_reports(Array[AuditReport], options? : MergeOptions) -> (AuditReport, MergeStats)
 
 pub fn merge_sarif_inputs(Array[String], options? : MergeOptions) -> (AuditReport, MergeStats)
+
+pub fn metrics_json(QualityMetrics) -> @json.Json
 
 pub fn parse_and_validate(StringView) -> AuditReport
 
@@ -71,6 +75,16 @@ pub(all) struct BaselineDiff {
   new_findings : Array[Finding]
   resolved_findings : Array[Finding]
   unchanged_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FileHotspot {
+  uri : String
+  finding_count : Int32
+  weighted_score : Int32
+  errors : Int32
+  warnings : Int32
+  notes : Int32
 }
 
 #derive(Eq, @debug.Debug)
@@ -158,6 +172,27 @@ pub(all) struct PolicyConfig {
 }
 pub fn PolicyConfig::standard() -> Self
 pub fn PolicyConfig::strict() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QualityMetrics {
+  total_findings : Int32
+  active_findings : Int32
+  suppressed_findings : Int32
+  location_coverage_pct : Int32
+  explicit_fingerprint_pct : Int32
+  suppression_rate_pct : Int32
+  rule_breakdown : Array[RuleFrequency]
+  file_hotspots : Array[FileHotspot]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RuleFrequency {
+  rule_id : String
+  count : Int32
+  errors : Int32
+  warnings : Int32
+  notes : Int32
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RunSummary {
