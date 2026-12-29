@@ -20,6 +20,10 @@ pub fn fnv1a_hex(String) -> String
 
 pub fn matches_glob(String, String) -> Bool
 
+pub fn merge_reports(Array[AuditReport], options? : MergeOptions) -> (AuditReport, MergeStats)
+
+pub fn merge_sarif_inputs(Array[String], options? : MergeOptions) -> (AuditReport, MergeStats)
+
 pub fn parse_and_validate(StringView) -> AuditReport
 
 pub fn stable_fingerprint(Finding) -> String
@@ -92,6 +96,24 @@ pub(all) struct GateDecision {
   suppressed_count : Int32
   blocked_hits : Array[String]
   reasons : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MergeOptions {
+  deduplicate_by_fingerprint : Bool
+  coalesce_same_tool_runs : Bool
+  escalate_severity_on_duplicate : Bool
+}
+pub fn MergeOptions::default_options() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MergeStats {
+  input_reports : Int32
+  input_runs : Int32
+  output_runs : Int32
+  input_findings : Int32
+  output_findings : Int32
+  duplicates_removed : Int32
 }
 
 #derive(Eq, @debug.Debug)
