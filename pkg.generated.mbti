@@ -6,6 +6,10 @@ import {
 }
 
 // Values
+pub fn effective_severity(Finding, PolicyConfig) -> Severity
+
+pub fn evaluate_policy(AuditReport, PolicyConfig) -> GateDecision
+
 pub fn parse_and_validate(StringView) -> AuditReport
 
 // Errors
@@ -40,11 +44,37 @@ pub(all) struct Finding {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct GateDecision {
+  passed : Bool
+  active_errors : Int32
+  active_warnings : Int32
+  active_notes : Int32
+  suppressed_count : Int32
+  blocked_hits : Array[String]
+  reasons : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct PhysicalLocation {
   uri : String
   start_line : Int32
   start_column : Int32
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PolicyConfig {
+  max_errors : Int32
+  max_warnings : Int32
+  max_notes : Int32?
+  fail_on : Severity?
+  fail_on_schema_diagnostics : Bool
+  blocked_rules : Array[String]
+  ignored_rules : Array[String]
+  rule_overrides : Map[String, Severity]
+  include_suppressed : Bool
+}
+pub fn PolicyConfig::standard() -> Self
+pub fn PolicyConfig::strict() -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RunSummary {
