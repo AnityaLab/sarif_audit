@@ -1,0 +1,88 @@
+// Generated file, DON'T EDIT IT
+package "anthem9/sarif_audit"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AuditReport {
+  schema_version : String
+  schema_uri : String
+  runs : Array[RunSummary]
+  findings : Array[Finding]
+  diagnostics : Array[ValidationDiagnostic]
+}
+pub fn AuditReport::is_valid(Self) -> Bool
+pub fn AuditReport::total_errors(Self) -> Int32
+pub fn AuditReport::total_notes(Self) -> Int32
+pub fn AuditReport::total_suppressed(Self) -> Int32
+pub fn AuditReport::total_warnings(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Finding {
+  run_index : Int32
+  tool_name : String
+  rule_id : String
+  level : Severity
+  message : String
+  location : PhysicalLocation?
+  fingerprint : String
+  has_explicit_fingerprint : Bool
+  suppressed : Bool
+  suppressions : Array[Suppression]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PhysicalLocation {
+  uri : String
+  start_line : Int32
+  start_column : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RunSummary {
+  tool_name : String
+  tool_version : String
+  rule_count : Int32
+  finding_count : Int32
+  active_errors : Int32
+  active_warnings : Int32
+  active_notes : Int32
+  suppressed_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Severity {
+  Error
+  Warning
+  Note
+  NoneLevel
+}
+pub fn Severity::is_at_least(Self, Self) -> Bool
+pub fn Severity::label(Self) -> String
+pub fn Severity::parse(String) -> Self?
+pub fn Severity::rank(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Suppression {
+  kind : String
+  status : String
+  justification : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidationDiagnostic {
+  path : String
+  code : String
+  message : String
+}
+
+// Type aliases
+
+// Traits
